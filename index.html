@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acervo · Busca de artigos</title>
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topo">
+  <a href="#/" aria-label="Acervo, início"><img src="logo.jpg" alt="Acervo: pesquisa acadêmica sem ruído" class="logo"></a>
+</header>
+
+<main class="container">
+  <section class="hero" id="inicio">
+    <h1>Encontre o que <em>importa</em>.</h1>
+    <p class="lead">Busque por tema, autor ou DOI em milhões de publicações.</p>
+    <form id="form" class="busca" role="search">
+      <label class="sr" for="q">Termo, autor ou DOI</label>
+      <input id="q" type="search" placeholder="Tema, autor ou DOI" autocomplete="off">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="filtros">
+      <label>De <input id="ano0" type="number" min="1900" max="2026" aria-label="Ano inicial"></label>
+      <label>até <input id="ano1" type="number" min="1900" max="2026" aria-label="Ano final"></label>
+      <label class="check"><input id="oa" type="checkbox"> Acesso aberto</label>
+      <label>Ordenar
+        <select id="ord">
+          <option value="relevance_score:desc">Relevância</option>
+          <option value="publication_date:desc">Mais recentes</option>
+          <option value="publication_date:asc">Mais antigos</option>
+          <option value="cited_by_count:desc">Mais citados</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <section id="lista" aria-label="Resultados"></section>
+  <nav id="paginacao" class="paginacao" aria-label="Paginação"></nav>
+  <section id="detalhe" class="detalhe hidden" aria-live="polite"></section>
+</main>
+
+<footer class="rodape">Dados abertos via OpenAlex</footer>
+<script src="app.js"></script>
+</body>
+</html>
