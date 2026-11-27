@@ -25,7 +25,7 @@ jobs:
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{8730634e962a5b063280973a30d6d4a52efa32c12d8978ddc02838eea3c7c56006-130fd480-b938-490a-be77-59a4b5c09770010200005dd44910 }}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_XXXX }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
           app_location: "/"
